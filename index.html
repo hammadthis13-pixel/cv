@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Builder</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-light: #475569;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header & Logo */
+        .site-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .site-header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+
+        .logo img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .admin-link {
+            font-size: 0.875rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .admin-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin-bottom: 2rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            border-radius: 9999px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Step Navigation */
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .step-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            background: var(--border);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .step-dot.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .step-dot.completed {
+            background: var(--success);
+            color: #fff;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .form-subtitle {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        label .required {
+            color: var(--error);
+            margin-left: 2px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--surface);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input[type="file"] {
+            padding: 0.5rem;
+        }
+
+        .input-error {
+            border-color: var(--error) !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+        }
+
+        .error-msg {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 0.35rem;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        /* Dynamic Fields */
+        .dynamic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .dynamic-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: var(--error);
+            color: #fff;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            transition: background 0.2s;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .skill-tag {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.4rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .skill-tag button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .skill-tag button:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .skill-input-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .skill-input-row input {
+            flex: 1;
+        }
+
+        /* Image Preview */
+        .image-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--border);
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .image-preview.visible {
+            display: block;
+        }
+
+        .passport-preview {
+            width: 100px;
+            height: 125px;
+            border-radius: 0.5rem;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .passport-preview.visible {
+            display: block;
+        }
+
+        /* Navigation Buttons */
+        .form-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Ad Containers */
+        .ad-banner {
+            display: none;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #fffbeb;
+            border: 2px dashed #f59e0b;
+            border-radius: 0.75rem;
+            text-align: center;
+            color: #92400e;
+            font-size: 0.9rem;
+        }
+
+        .ad-banner.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .ad-popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .ad-popup-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .ad-popup-box {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: popUp 0.4s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .ad-popup-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bg);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            transition: all 0.2s;
+        }
+
+        .ad-popup-close:hover {
+            background: var(--error);
+            color: #fff;
+        }
+
+        /* CV Preview */
+        .cv-preview-wrapper {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .cv-preview-wrapper.active {
+            display: block;
+        }
+
+        .cv-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cv-paper {
+            background: #fff;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            border-radius: 0.5rem;
+            position: relative;
+        }
+
+        /* Watermark */
+        .watermark {
+            display: none;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+            color: #94a3b8;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .watermark.active {
+            display: block;
+        }
+
+        /* CV Typography */
+        .cv-header {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .cv-photo {
+            width: 110px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            border: 3px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .cv-header-info h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .cv-header-info .cv-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .cv-section {
+            margin-bottom: 1.75rem;
+        }
+
+        .cv-section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cv-summary {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .cv-skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .cv-skill-tag {
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #dbeafe;
+        }
+
+        .cv-exp-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .cv-exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cv-exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+
+        .cv-exp-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .cv-exp-company {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .cv-exp-duration {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .cv-exp-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+            line-height: 1.6;
+        }
+
+        .cv-edu-item {
+            margin-bottom: 1rem;
+        }
+
+        .cv-edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .cv-edu-degree {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .cv-edu-school {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .cv-edu-year {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .cv-socials {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cv-social-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .cv-social-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .site-footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .site-header,
+            .progress-wrapper,
+            .step-indicator,
+            .form-card,
+            .form-nav,
+            .cv-actions,
+            .ad-banner,
+            .ad-popup-overlay,
+            .site-footer,
+            .watermark {
+                display: none !important;
+            }
+
+            .cv-preview-wrapper {
+                display: block !important;
+            }
+
+            .cv-paper {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .cv-section {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .form-card {
+                padding: 1.25rem;
+            }
+
+            .cv-paper {
+                padding: 1.5rem;
+            }
+
+            .cv-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .cv-header-info h1 {
+                font-size: 1.5rem;
+            }
+
+            .cv-exp-header {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            .form-nav {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .step-dot {
+                width: 30px;
+                height: 30px;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="logo" id="siteLogo">
+                <span id="siteNameDisplay">CV Builder Pro</span>
+            </div>
+            <a href="admin.html" class="admin-link">Admin Panel</a>
+        </div>
+    </header>
+
+    <!-- Ad Banner -->
+    <div class="container">
+        <div id="adBannerTop" class="ad-banner"></div>
+    </div>
+
+    <main class="container">
+        <!-- Progress -->
+        <div class="progress-wrapper" id="progressWrapper">
+            <div class="progress-label">
+                <span id="stepLabel">Step 1 of 8</span>
+                <span id="percentLabel">12%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Step Dots -->
+        <div class="step-indicator" id="stepIndicator">
+            <div class="step-dot active" data-step="1">1</div>
+            <div class="step-dot" data-step="2">2</div>
+            <div class="step-dot" data-step="3">3</div>
+            <div class="step-dot" data-step="4">4</div>
+            <div class="step-dot" data-step="5">5</div>
+            <div class="step-dot" data-step="6">6</div>
+            <div class="step-dot" data-step="7">7</div>
+            <div class="step-dot" data-step="8">8</div>
+        </div>
+
+        <!-- Form Steps -->
+        <div class="form-card" id="formCard">
+            <!-- Step 1: Personal Info -->
+            <div class="step-content" data-step="1">
+                <h2 class="form-title">Personal Information</h2>
+                <p class="form-subtitle">Let's start with your basic details.</p>
+
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" id="fullName" placeholder="e.g. John Doe">
+                    <div class="error-msg" id="err-fullName">Full name is required.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="text" id="email" placeholder="e.g. john@example.com">
+                    <div class="error-msg" id="err-email">Valid email is required.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone <span class="required">*</span></label>
+                    <input type="text" id="phone" placeholder="e.g. +1 234 567 890">
+                    <div class="error-msg" id="err-phone">Phone is required.</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="address" placeholder="e.g. New York, NY">
+                </div>
+
+                <div class="form-group">
+                    <label>Profile Image</label>
+                    <input type="file" id="profileImage" accept="image/*">
+                    <img id="profilePreview" class="image-preview" alt="Profile Preview">
+                </div>
+            </div>
+
+            <!-- Step 2: Professional Summary -->
+            <div class="step-content" data-step="2" style="display:none;">
+                <h2 class="form-title">Professional Summary</h2>
+                <p class="form-subtitle">Write a short bio or career objective.</p>
+
+                <div class="form-group">
+                    <label>Summary / Objective <span class="required">*</span></label>
+                    <textarea id="summary" placeholder="Describe your professional background, key strengths, and career goals..."></textarea>
+                    <div class="error-msg" id="err-summary">Summary is required.</div>
+                </div>
+            </div>
+
+            <!-- Step 3: Skills -->
+            <div class="step-content" data-step="3" style="display:none;">
+                <h2 class="form-title">Skills</h2>
+                <p class="form-subtitle">Add your key technical and soft skills.</p>
+
+                <div class="form-group">
+                    <label>Skill</label>
+                    <div class="skill-input-row">
+                        <input type="text" id="skillInput" placeholder="e.g. JavaScript">
+                        <button type="button" class="add-btn" onclick="addSkill()">+ Add</button>
+                    </div>
+                </div>
+
+                <div class="skill-tags" id="skillTags"></div>
+                <div class="error-msg" id="err-skills">Please add at least one skill.</div>
+            </div>
+
+            <!-- Step 4: Experience -->
+            <div class="step-content" data-step="4" style="display:none;">
+                <h2 class="form-title">Work Experience</h2>
+                <p class="form-subtitle">Add your previous or current jobs.</p>
+
+                <div class="dynamic-list" id="experienceList"></div>
+                <div style="margin-top:1rem;">
+                    <button type="button" class="add-btn" onclick="addExperience()">+ Add Experience</button>
+                </div>
+                <div class="error-msg" id="err-experience">Please add at least one experience entry.</div>
+            </div>
+
+            <!-- Step 5: Education -->
+            <div class="step-content" data-step="5" style="display:none;">
+                <h2 class="form-title">Education</h2>
+                <p class="form-subtitle">Add your academic qualifications.</p>
+
+                <div class="dynamic-list" id="educationList"></div>
+                <div style="margin-top:1rem;">
+                    <button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+                </div>
+                <div class="error-msg" id="err-education">Please add at least one education entry.</div>
+            </div>
+
+            <!-- Step 6: Social Links -->
+            <div class="step-content" data-step="6" style="display:none;">
+                <h2 class="form-title">Social Links</h2>
+                <p class="form-subtitle">Link your professional profiles.</p>
+
+                <div class="form-group">
+                    <label>LinkedIn</label>
+                    <input type="url" id="linkedin" placeholder="https://linkedin.com/in/username">
+                </div>
+
+                <div class="form-group">
+                    <label>GitHub</label>
+                    <input type="url" id="github" placeholder="https://github.com/username">
+                </div>
+
+                <div class="form-group">
+                    <label>Portfolio / Website</label>
+                    <input type="url" id="portfolio" placeholder="https://yourportfolio.com">
+                </div>
+            </div>
+
+            <!-- Step 7: Passport Photo -->
+            <div class="step-content" data-step="7" style="display:none;">
+                <h2 class="form-title">Passport Size Photo</h2>
+                <p class="form-subtitle">Upload a professional passport-size photo for your CV.</p>
+
+                <div class="form-group">
+                    <label>Passport Photo</label>
+                    <input type="file" id="passportPhoto" accept="image/*">
+                    <img id="passportPreview" class="passport-preview" alt="Passport Preview">
+                </div>
+            </div>
+
+            <!-- Step 8: Preview -->
+            <div class="step-content" data-step="8" style="display:none;">
+                <h2 class="form-title">Preview & Generate</h2>
+                <p class="form-subtitle">Review your CV and generate the final version.</p>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="form-nav" id="formNav">
+            <button class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)" disabled>← Previous</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">Next →</button>
+        </div>
+
+        <!-- CV Preview Section -->
+        <div class="cv-preview-wrapper" id="cvPreview">
+            <div class="cv-actions">
+                <button class="btn btn-success" onclick="window.print()">🖨️ Download / Print CV</button>
+                <button class="btn btn-secondary" onclick="editAgain()">✏️ Edit Again</button>
+            </div>
+
+            <div class="cv-paper" id="cvPaper">
+                <div class="watermark" id="cvWatermark"></div>
+
+                <div class="cv-header">
+                    <img id="cvPassportPhoto" class="cv-photo" src="" alt="Photo" style="display:none;">
+                    <div class="cv-header-info">
+                        <h1 id="cvName"></h1>
+                        <div class="cv-contact" id="cvContact"></div>
+                    </div>
+                </div>
+
+                <div class="cv-section" id="cvSummarySection" style="display:none;">
+                    <div class="cv-section-title">Professional Summary</div>
+                    <div class="cv-summary" id="cvSummary"></div>
+                </div>
+
+                <div class="cv-section" id="cvSkillsSection" style="display:none;">
+                    <div class="cv-section-title">Skills</div>
+                    <div class="cv-skills-list" id="cvSkills"></div>
+                </div>
+
+                <div class="cv-section" id="cvExperienceSection" style="display:none;">
+                    <div class="cv-section-title">Experience</div>
+                    <div id="cvExperience"></div>
+                </div>
+
+                <div class="cv-section" id="cvEducationSection" style="display:none;">
+                    <div class="cv-section-title">Education</div>
+                    <div id="cvEducation"></div>
+                </div>
+
+                <div class="cv-section" id="cvSocialSection" style="display:none;">
+                    <div class="cv-section-title">Links</div>
+                    <div class="cv-socials" id="cvSocials"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Ad Popup -->
+    <div class="ad-popup-overlay" id="adPopup">
+        <div class="ad-popup-box">
+            <button class="ad-popup-close" onclick="closeAdPopup()">&times;</button>
+            <div id="adPopupContent"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer" id="siteFooter">
+        &copy; 2024 CV Builder Pro. All rights reserved.
+    </footer>
+
+    <script>
+        // =================== STATE ===================
+        let currentStep = 1;
+        const totalSteps = 8;
+        let cvData = {
+            fullName: '',
+            email: '',
+            phone: '',
+            address: '',
+            profileImage: '',
+            summary: '',
+            skills: [],
+            experience: [],
+            education: [],
+            linkedin: '',
+            github: '',
+            portfolio: '',
+            passportPhoto: ''
+        };
+        let adminSettings = {};
+        let adsShown = false;
+
+        // =================== INIT ===================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAdminSettings();
+            loadCVData();
+            applyAdminSettings();
+            updateProgress();
+            updateStepDots();
+            renderSkills();
+            renderExperience();
+            renderEducation();
+            setupImagePreviews();
+            populateFields();
+        });
+
+        // =================== ADMIN SETTINGS ===================
+        function loadAdminSettings() {
+            const raw = localStorage.getItem('cvbuilder_admin_settings');
+            adminSettings = raw ? JSON.parse(raw) : getDefaultAdminSettings();
+        }
+
+        function getDefaultAdminSettings() {
+            return {
+                siteName: 'CV Builder Pro',
+                logoUrl: '',
+                footerText: '\u00A9 2024 CV Builder Pro. All rights reserved.',
+                watermarkText: 'Created by CVBuilderPro.com',
+                watermarkEnabled: true,
+                adContent: '<strong>Sponsored</strong><br>Your ad content goes here. Contact us to place your advertisement.',
+                adsEnabled: true
+            };
+        }
+
+        function applyAdminSettings() {
+            // Site name
+            document.getElementById('siteNameDisplay').textContent = adminSettings.siteName || 'CV Builder Pro';
+
+            // Logo
+            const logoContainer = document.getElementById('siteLogo');
+            if (adminSettings.logoUrl) {
+                const existingImg = logoContainer.querySelector('img');
+                if (!existingImg) {
+                    const img = document.createElement('img');
+                    img.src = adminSettings.logoUrl;
+                    img.alt = 'Logo';
+                    logoContainer.prepend(img);
+                } else {
+                    existingImg.src = adminSettings.logoUrl;
+                }
+            }
+
+            // Footer
+            document.getElementById('siteFooter').textContent = adminSettings.footerText || '';
+
+            // Watermark
+            const wm = document.getElementById('cvWatermark');
+            wm.textContent = adminSettings.watermarkText || '';
+            if (adminSettings.watermarkEnabled) {
+                wm.classList.add('active');
+            } else {
+                wm.classList.remove('active');
+            }
+        }
+
+        // =================== LOCALSTORAGE ===================
+        function loadCVData() {
+            const raw = localStorage.getItem('cvbuilder_cv_data');
+            if (raw) {
+                cvData = JSON.parse(raw);
+            }
+        }
+
+        function saveCVData() {
+            gatherCurrentStepData();
+            localStorage.setItem('cvbuilder_cv_data', JSON.stringify(cvData));
+        }
+
+        // =================== STEP NAVIGATION ===================
+        function changeStep(direction) {
+            if (direction > 0 && !validateStep(currentStep)) {
+                return;
+            }
+
+            gatherCurrentStepData();
+            saveCVData();
+
+            const newStep = currentStep + direction;
+            if (newStep < 1 || newStep > totalSteps) return;
+
+            // Hide current
+            document.querySelector(`.step-content[data-step="${currentStep}"]`).style.display = 'none';
+
+            currentStep = newStep;
+
+            // Show new
+            const nextContent = document.querySelector(`.step-content[data-step="${currentStep}"]`);
+            nextContent.style.display = 'block';
+
+            // Special handling for step 8 (preview)
+            if (currentStep === 8) {
+                document.getElementById('formNav').style.display = 'none';
+                document.getElementById('formCard').style.display = 'none';
+                document.getElementById('progressWrapper').style.display = 'none';
+                document.getElementById('stepIndicator').style.display = 'none';
+                document.getElementById('cvPreview').classList.add('active');
+                renderCVPreview();
+                triggerAdsIfEnabled();
+            } else {
+                document.getElementById('formNav').style.display = 'flex';
+                document.getElementById('formCard').style.display = 'block';
+                document.getElementById('progressWrapper').style.display = 'block';
+                document.getElementById('stepIndicator').style.display = 'flex';
+                document.getElementById('cvPreview').classList.remove('active');
+            }
+
+            updateProgress();
+            updateStepDots();
+            updateButtons();
+            populateFields();
+        }
+
+        function goToStep(step) {
+            if (step === currentStep) return;
+            if (step < currentStep) {
+                // Allow going back freely
+                document.querySelector(`.step-content[data-step="${currentStep}"]`).style.display = 'none';
+                currentStep = step;
+                document.querySelector(`.step-content[data-step="${currentStep}"]`).style.display = 'block';
+                document.getElementById('formNav').style.display = 'flex';
+                document.getElementById('formCard').style.display = 'block';
+                document.getElementById('progressWrapper').style.display = 'block';
+                document.getElementById('stepIndicator').style.display = 'flex';
+                document.getElementById('cvPreview').classList.remove('active');
+                updateProgress();
+                updateStepDots();
+                updateButtons();
+                populateFields();
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prevBtn').disabled = currentStep === 1;
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentStep === totalSteps - 1) {
+                nextBtn.textContent = 'Preview CV \u2192';
+                nextBtn.classList.remove('btn-primary');
+                nextBtn.classList.add('btn-success');
+            } else if (currentStep === totalSteps) {
+                // Hidden anyway
+            } else {
+                nextBtn.textContent = 'Next \u2192';
+                nextBtn.classList.remove('btn-success');
+                nextBtn.classList.add('btn-primary');
+            }
+        }
+
+        function updateProgress() {
+            const percent = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('stepLabel').textContent = `Step ${currentStep} of ${totalSteps}`;
+            document.getElementById('percentLabel').textContent = percent + '%';
+        }
+
+        function updateStepDots() {
+            document.querySelectorAll('.step-dot').forEach(dot => {
+                const step = parseInt(dot.dataset.step);
+                dot.classList.remove('active', 'completed');
+                if (step === currentStep) {
+                    dot.classList.add('active');
+                } else if (step < currentStep) {
+                    dot.classList.add('completed');
+                }
+            });
+        }
+
+        // Make dots clickable to go back
+        document.getElementById('stepIndicator').addEventListener('click', (e) => {
+            if (e.target.classList.contains('step-dot')) {
+                const step = parseInt(e.target.dataset.step);
+                if (step < currentStep || (step === currentStep)) {
+                    goToStep(step);
+                }
+            }
+        });
+
+        // =================== VALIDATION ===================
+        function validateStep(step) {
+            let valid = true;
+
+            if (step === 1) {
+                valid &= validateField('fullName', v => v.length > 0);
+                valid &= validateField('email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+                valid &= validateField('phone', v => v.length > 0);
+            }
+
+            if (step === 2) {
+                valid &= validateField('summary', v => v.length > 0);
+            }
+
+            if (step === 3) {
+                if (cvData.skills.length === 0) {
+                    document.getElementById('err-skills').classList.add('show');
+                    valid = false;
+                } else {
+                    document.getElementById('err-skills').classList.remove('show');
+                }
+            }
+
+            if (step === 4) {
+                if (cvData.experience.length === 0) {
+                    document.getElementById('err-experience').classList.add('show');
+                    valid = false;
+                } else {
+                    document.getElementById('err-experience').classList.remove('show');
+                }
+            }
+
+            if (step === 5) {
+                if (cvData.education.length === 0) {
+                    document.getElementById('err-education').classList.add('show');
+                    valid = false;
+                } else {
+                    document.getElementById('err-education').classList.remove('show');
+                }
+            }
+
+            return valid;
+        }
+
+        function validateField(id, validator) {
+            const el = document.getElementById(id);
+            const val = el.value.trim();
+            const err = document.getElementById('err-' + id);
+            if (!validator(val)) {
+                el.classList.add('input-error');
+                err.classList.add('show');
+                return false;
+            } else {
+                el.classList.remove('input-error');
+                err.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Clear error on input
+        document.addEventListener('input', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                e.target.classList.remove('input-error');
+                const err = document.getElementById('err-' + e.target.id);
+                if (err) err.classList.remove('show');
+            }
+        });
+
+        // =================== DATA GATHERING ===================
+        function gatherCurrentStepData() {
+            if (currentStep === 1) {
+                cvData.fullName = document.getElementById('fullName').value.trim();
+                cvData.email = document.getElementById('email').value.trim();
+                cvData.phone = document.getElementById('phone').value.trim();
+                cvData.address = document.getElementById('address').value.trim();
+            }
+            if (currentStep === 2) {
+                cvData.summary = document.getElementById('summary').value.trim();
+            }
+            if (currentStep === 6) {
+                cvData.linkedin = document.getElementById('linkedin').value.trim();
+                cvData.github = document.getElementById('github').value.trim();
+                cvData.portfolio = document.getElementById('portfolio').value.trim();
+            }
+        }
+
+        function populateFields() {
+            document.getElementById('fullName').value = cvData.fullName || '';
+            document.getElementById('email').value = cvData.email || '';
+            document.getElementById('phone').value = cvData.phone || '';
+            document.getElementById('address').value = cvData.address || '';
+
+            const profilePreview = document.getElementById('profilePreview');
+            if (cvData.profileImage) {
+                profilePreview.src = cvData.profileImage;
+                profilePreview.classList.add('visible');
+            }
+
+            document.getElementById('summary').value = cvData.summary || '';
+            renderSkills();
+            renderExperience();
+            renderEducation();
+
+            document.getElementById('linkedin').value = cvData.linkedin || '';
+            document.getElementById('github').value = cvData.github || '';
+            document.getElementById('portfolio').value = cvData.portfolio || '';
+
+            const passportPreview = document.getElementById('passportPreview');
+            if (cvData.passportPhoto) {
+                passportPreview.src = cvData.passportPhoto;
+                passportPreview.classList.add('visible');
+            }
+        }
+
+        // =================== IMAGE HANDLING ===================
+        function setupImagePreviews() {
+            document.getElementById('profileImage').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    cvData.profileImage = ev.target.result;
+                    const preview = document.getElementById('profilePreview');
+                    preview.src = ev.target.result;
+                    preview.classList.add('visible');
+                    saveCVData();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('passportPhoto').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    cvData.passportPhoto = ev.target.result;
+                    const preview = document.getElementById('passportPreview');
+                    preview.src = ev.target.result;
+                    preview.classList.add('visible');
+                    saveCVData();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // =================== SKILLS ===================
+        function addSkill() {
+            const input = document.getElementById('skillInput');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!cvData.skills.includes(val)) {
+                cvData.skills.push(val);
+                saveCVData();
+            }
+            input.value = '';
+            renderSkills();
+            document.getElementById('err-skills').classList.remove('show');
+        }
+
+        function removeSkill(index) {
+            cvData.skills.splice(index, 1);
+            saveCVData();
+            renderSkills();
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skillTags');
+            container.innerHTML = '';
+            cvData.skills.forEach((skill, i) => {
+                const tag = document.createElement('div');
+                tag.className = 'skill-tag';
+                tag.innerHTML = `${skill} <button onclick="removeSkill(${i})">&times;</button>`;
+                container.appendChild(tag);
+            });
+        }
+
+        // Allow Enter key to add skill
+        document.getElementById('skillInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+
+        // =================== EXPERIENCE ===================
+        function addExperience(data = null) {
+            const exp = data || { title: '', company: '', duration: '', description: '' };
+            if (!data) {
+                cvData.experience.push(exp);
+                saveCVData();
+            }
+            renderExperience();
+            document.getElementById('err-experience').classList.remove('show');
+        }
+
+        function removeExperience(index) {
+            cvData.experience.splice(index, 1);
+            saveCVData();
+            renderExperience();
+        }
+
+        function updateExperience(index, field, value) {
+            cvData.experience[index][field] = value;
+            saveCVData();
+        }
+
+        function renderExperience() {
+            const container = document.getElementById('experienceList');
+            container.innerHTML = '';
+            cvData.experience.forEach((exp, i) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <button class="remove-btn" onclick="removeExperience(${i})">&times;</button>
+                    <div class="form-group">
+                        <label>Job Title</label>
+                        <input type="text" value="${escapeHtml(exp.title)}" onchange="updateExperience(${i}, 'title', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" value="${escapeHtml(exp.company)}" onchange="updateExperience(${i}, 'company', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" value="${escapeHtml(exp.duration)}" placeholder="e.g. Jan 2020 - Present" onchange="updateExperience(${i}, 'duration', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea onchange="updateExperience(${i}, 'description', this.value)" rows="2">${escapeHtml(exp.description)}</textarea>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // =================== EDUCATION ===================
+        function addEducation(data = null) {
+            const edu = data || { degree: '', institute: '', year: '' };
+            if (!data) {
+                cvData.education.push(edu);
+                saveCVData();
+            }
+            renderEducation();
+            document.getElementById('err-education').classList.remove('show');
+        }
+
+        function removeEducation(index) {
+            cvData.education.splice(index, 1);
+            saveCVData();
+            renderEducation();
+        }
+
+        function updateEducation(index, field, value) {
+            cvData.education[index][field] = value;
+            saveCVData();
+        }
+
+        function renderEducation() {
+            const container = document.getElementById('educationList');
+            container.innerHTML = '';
+            cvData.education.forEach((edu, i) => {
+                const div = document.createElement('div');
+                div.className = 'dynamic-item';
+                div.innerHTML = `
+                    <button class="remove-btn" onclick="removeEducation(${i})">&times;</button>
+                    <div class="form-group">
+                        <label>Degree / Certificate</label>
+                        <input type="text" value="${escapeHtml(edu.degree)}" onchange="updateEducation(${i}, 'degree', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Institute</label>
+                        <input type="text" value="${escapeHtml(edu.institute)}" onchange="updateEducation(${i}, 'institute', this.value)">
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="text" value="${escapeHtml(edu.year)}" placeholder="e.g. 2020 - 2024" onchange="updateEducation(${i}, 'year', this.value)">
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // =================== CV PREVIEW RENDERING ===================
+        function renderCVPreview() {
+            // Header
+            document.getElementById('cvName').textContent = cvData.fullName || 'Your Name';
+
+            const contactParts = [];
+            if (cvData.email) contactParts.push(`<span>✉ ${cvData.email}</span>`);
+            if (cvData.phone) contactParts.push(`<span>☎ ${cvData.phone}</span>`);
+            if (cvData.address) contactParts.push(`<span>📍 ${cvData.address}</span>`);
+            document.getElementById('cvContact').innerHTML = contactParts.join('');
+
+            // Passport
+            const photoEl = document.getElementById('cvPassportPhoto');
+            if (cvData.passportPhoto) {
+                photoEl.src = cvData.passportPhoto;
+                photoEl.style.display = 'block';
+            } else {
+                photoEl.style.display = 'none';
+            }
+
+            // Summary
+            const sumSection = document.getElementById('cvSummarySection');
+            if (cvData.summary) {
+                document.getElementById('cvSummary').textContent = cvData.summary;
+                sumSection.style.display = 'block';
+            } else {
+                sumSection.style.display = 'none';
+            }
+
+            // Skills
+            const skillSection = document.getElementById('cvSkillsSection');
+            const skillContainer = document.getElementById('cvSkills');
+            if (cvData.skills.length > 0) {
+                skillContainer.innerHTML = cvData.skills.map(s => `<span class="cv-skill-tag">${escapeHtml(s)}</span>`).join('');
+                skillSection.style.display = 'block';
+            } else {
+                skillSection.style.display = 'none';
+            }
+
+            // Experience
+            const expSection = document.getElementById('cvExperienceSection');
+            const expContainer = document.getElementById('cvExperience');
+            if (cvData.experience.length > 0) {
+                expContainer.innerHTML = cvData.experience.map(exp => `
+                    <div class="cv-exp-item">
+                        <div class="cv-exp-header">
+                            <div>
+                                <div class="cv-exp-title">${escapeHtml(exp.title)}</div>
+                                <div class="cv-exp-company">${escapeHtml(exp.company)}</div>
+                            </div>
+                            <div class="cv-exp-duration">${escapeHtml(exp.duration)}</div>
+                        </div>
+                        <div class="cv-exp-desc">${escapeHtml(exp.description)}</div>
+                    </div>
+                `).join('');
+                expSection.style.display = 'block';
+            } else {
+                expSection.style.display = 'none';
+            }
+
+            // Education
+            const eduSection = document.getElementById('cvEducationSection');
+            const eduContainer = document.getElementById('cvEducation');
+            if (cvData.education.length > 0) {
+                eduContainer.innerHTML = cvData.education.map(edu => `
+                    <div class="cv-edu-item">
+                        <div class="cv-edu-degree">${escapeHtml(edu.degree)}</div>
+                        <div class="cv-edu-school">${escapeHtml(edu.institute)}</div>
+                        <div class="cv-edu-year">${escapeHtml(edu.year)}</div>
+                    </div>
+                `).join('');
+                eduSection.style.display = 'block';
+            } else {
+                eduSection.style.display = 'none';
+            }
+
+            // Socials
+            const socialSection = document.getElementById('cvSocialSection');
+            const socialContainer = document.getElementById('cvSocials');
+            const links = [];
+            if (cvData.linkedin) links.push(`<a class="cv-social-link" href="${escapeHtml(cvData.linkedin)}" target="_blank">LinkedIn</a>`);
+            if (cvData.github) links.push(`<a class="cv-social-link" href="${escapeHtml(cvData.github)}" target="_blank">GitHub</a>`);
+            if (cvData.portfolio) links.push(`<a class="cv-social-link" href="${escapeHtml(cvData.portfolio)}" target="_blank">Portfolio</a>`);
+            if (links.length > 0) {
+                socialContainer.innerHTML = links.join('');
+                socialSection.style.display = 'block';
+            } else {
+                socialSection.style.display = 'none';
+            }
+        }
+
+        function editAgain() {
+            // Go back to step 1 for editing
+            document.getElementById('cvPreview').classList.remove('active');
+            document.getElementById('formCard').style.display = 'block';
+            document.getElementById('progressWrapper').style.display = 'block';
+            document.getElementById('stepIndicator').style.display = 'flex';
+            document.getElementById('formNav').style.display = 'flex';
+
+            // Hide all step contents
+            document.querySelectorAll('.step-content').forEach(el => el.style.display = 'none');
+            currentStep = 1;
+            document.querySelector(`.step-content[data-step="1"]`).style.display = 'block';
+
+            updateProgress();
+            updateStepDots();
+            updateButtons();
+            populateFields();
+        }
+
+        // =================== ADS ===================
+        function triggerAdsIfEnabled() {
+            if (!adminSettings.adsEnabled || adsShown) return;
+            adsShown = true;
+
+            // Banner ad
+            const banner = document.getElementById('adBannerTop');
+            if (adminSettings.adContent) {
+                banner.innerHTML = adminSettings.adContent;
+                banner.classList.add('active');
+            }
+
+            // Popup ad (show once after a short delay)
+            setTimeout(() => {
+                const popup = document.getElementById('adPopup');
+                const popupContent = document.getElementById('adPopupContent');
+                popupContent.innerHTML = adminSettings.adContent || '';
+                popup.classList.add('active');
+            }, 800);
+        }
+
+        function closeAdPopup() {
+            document.getElementById('adPopup').classList.remove('active');
+        }
+
+        // Close popup on overlay click
+        document.getElementById('adPopup').addEventListener('click', (e) => {
+            if (e.target.id === 'adPopup') closeAdPopup();
+        });
+
+        // =================== UTILS ===================
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
